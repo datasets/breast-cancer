@@ -96,7 +96,7 @@
       "title": "Creative Commons Attribution 4.0 — original UCI dataset"
     }
   ],
-  "description": "272 distinct categorical patterns from OpenML breast-cancer version 1 (UCI original: 286 records). Preserves the existing deduplicated edition; unsuitable for reproducing original record frequencies.",
+  "description": "A classic machine-learning dataset: 272 breast-cancer patient records with nine clinical attributes and whether the cancer recurred, from the Institute of Oncology, Ljubljana (1988). Repeated records in the 286-row UCI original are removed.",
   "status": "structured",
   "upkeep": {
     "mode": "frozen",
