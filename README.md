@@ -1,37 +1,30 @@
-<a className="gh-badge" href="https://datahub.io/core/breast-cancer"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
+Historical categorical breast-cancer recurrence data from OpenML dataset 13, version 1, originating with Zwitter and Soklic at the Institute of Oncology, Ljubljana. This package preserves its existing **272 distinct-pattern edition**. It is not a current clinical dataset.
 
-This is a dataset about breast cancer occurrences.
+## What stands out
+
+The primary OpenML file has 286 records but only 272 distinct combinations of the recorded attributes and class. This package already contained those 272 distinct combinations. Identical patterns may represent separate people: deduplication is not justified by this observation, and this edition should not reproduce the original frequencies, prevalence or class balance.
 
 ## Data
 
-This dataset is taken from [OpenML - breast-cancer](https://www.openml.org/d/13)
+[Download the CSV](data/breast-cancer.csv). Each row contains nine categorical attributes plus the recurrence class. The dataset has no patient identifier. Missing source `?` values become empty cells. Only `node-caps` and `irradiat` convert exact `yes`/`no` values to `true`/`false`; other labels and column names retain their source spelling. OpenML uses underscores in `breast-quad` categories, while UCI’s documentation uses hyphens.
 
-This breast cancer domain was obtained from the University Medical Centre, Institute of Oncology, Ljubljana, Yugoslavia. Thanks go to M. Zwitter and M. Soklic for providing the data. 
-Please include this citation if you plan to use this database.
+This repair corrects an old global text replacement that changed `menopause`, `inv-nodes`, `node-caps`, `premeno` and `no-recurrence-events` into words containing `false`. It preserves the same 272 rows, their order, existing binary meaning and missing values. It adds no clinical interpretation.
 
-Matjaz Zwitter & Milan Soklic (physicians) Institute of Oncology University Medical Center Ljubljana, Yugoslavia -- Donors: Ming Tan and Jeff Schlimmer (Jeffrey.Schlimmer@a.gp.cs.cmu.edu) -- Date: 11 July 1988.
+## Source and licence
 
-* 286 instances
-* 10 attributes
-* Missing values: yes
+Zwitter, M., and Soklic, M. (1988), *Breast Cancer*, UCI Machine Learning Repository. [DOI](https://doi.org/10.24432/C51P4M). The [primary documentation](https://archive.ics.uci.edu/dataset/14/breast+cancer) lists 286 records and the canonical attributes/categories; UCI provides the dataset under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Zwitter and Soklic and the Institute of Oncology, University Medical Centre, Ljubljana when reusing it.
 
-Class Distribution:
-* no-recurrence-events: 201 instances
-* recurrence-events: 85 instances
+The exact machine-readable input is [OpenML dataset 13, version 1](https://www.openml.org/api/v1/json/data/13), [ARFF download](https://openml.org/data/v1/download/13/breast-cancer.arff), retrieved 10 December 2026 and preserved in `archive/breast-cancer-openml-13-v1.arff`. OpenML’s metadata says “Public” and identifies the original UCI dataset; the explicit CC BY 4.0 licence above comes from UCI. The earlier package’s PDDL assumption is replaced by this documented source licence.
 
-### Output data
-Output data is located in directory `data`
+Source SHA-256: `00d7a136d08c36f1c1386b2deda0485c85a4e80825b7166a039e410ea4660464`.
 
-`data/breast-cancer.csv`
+## Reproduce and upkeep
 
-## Scripts
+This is a frozen snapshot, rebuilt without network access or dependencies:
 
-Scripts for dataset are located in directory `scripts`
+```bash
+python3 scripts/main.py
+python3 -m unittest discover -s tests -v
+```
 
-`scripts/main.py`
-
-## Licence
-Licensed under the [Public Domain Dedication and License][pddl] (assuming
-either no rights or public domain license in source data).
-
-[pddl]: http://opendatacommons.org/licenses/pddl/1.0/
+The build checks the input fingerprint and source shape, converts only the specified binary fields, then retains the first occurrence of each distinct pattern to reproduce the historical 272-row edition. The old live CSV endpoint no longer works and is not used. There is no scheduled refresh. A check-on-push workflow rebuilds the snapshot, runs regression checks and the shared data gate to detect changes in the published files.

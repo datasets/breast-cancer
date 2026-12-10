@@ -1,0 +1,27 @@
+name: Check frozen breast-cancer dataset
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 scripts/main.py
+      - run: git diff --exit-code -- data/breast-cancer.csv
+      - name: Validate data values and schema
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/datasets/datapressr/main/skills/validate/scripts/validate-datapackage.mjs -o "$RUNNER_TEMP/validate-datapackage.mjs"
+          node "$RUNNER_TEMP/validate-datapackage.mjs" .
+      - uses: datasets/datapressr/.github/actions/data-gate@main
