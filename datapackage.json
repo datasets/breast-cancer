@@ -96,10 +96,114 @@
       "title": "Creative Commons Attribution 4.0 — original UCI dataset"
     }
   ],
-  "description": "A classic machine-learning dataset: 272 breast-cancer patient records with nine clinical attributes and whether the cancer recurred, from the Institute of Oncology, Ljubljana (1988). Repeated records in the 286-row UCI original are removed.",
+  "description": "Among its 272 distinct records, about half (52%) of patients with grade 3 tumours had a breast-cancer recurrence, against about one in five (18–21%) with grade 1 or 2. A classic machine-learning dataset: 272 patient records from the Institute of Oncology, Ljubljana (1988), with nine clinical attributes and whether the cancer recurred. Historical data, not for clinical use.",
   "status": "structured",
   "upkeep": {
     "mode": "frozen",
     "snapshot": "2026-12-10"
-  }
+  },
+  "views": [
+    {
+      "name": "recurrence-by-grade",
+      "title": "Half of patients with grade 3 tumours had a recurrence, against about one in five with grade 1 or 2",
+      "resources": [
+        "breast-cancer"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "data": {
+          "url": "data/breast-cancer.csv",
+          "format": {
+            "type": "csv"
+          }
+        },
+        "transform": [
+          {
+            "calculate": "datum['class'] === 'recurrence-events' ? 1 : 0",
+            "as": "recurred"
+          },
+          {
+            "calculate": "'Grade ' + datum['deg-malig']",
+            "as": "grade"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "mean",
+                "field": "recurred",
+                "as": "rate"
+              },
+              {
+                "op": "count",
+                "as": "patients"
+              }
+            ],
+            "groupby": [
+              "grade"
+            ]
+          },
+          {
+            "calculate": "datum.grade + ' (' + datum.patients + ' patients)'",
+            "as": "label"
+          }
+        ],
+        "width": "container",
+        "height": 240,
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#2563eb"
+            },
+            "encoding": {
+              "x": {
+                "field": "label",
+                "type": "nominal",
+                "title": "Tumour grade (1 = least aggressive, 3 = most)",
+                "axis": {
+                  "labelAngle": 0
+                }
+              },
+              "y": {
+                "field": "rate",
+                "type": "quantitative",
+                "title": "Share of patients whose cancer recurred",
+                "axis": {
+                  "format": "%"
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    0.6
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -6
+            },
+            "encoding": {
+              "x": {
+                "field": "label",
+                "type": "nominal"
+              },
+              "y": {
+                "field": "rate",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "rate",
+                "type": "quantitative",
+                "format": ".0%"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

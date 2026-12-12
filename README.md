@@ -2,6 +2,8 @@ Historical categorical breast-cancer recurrence data from OpenML dataset 13, ver
 
 ## What stands out
 
+In these 272 distinct records, 52% of patients with grade 3 tumours had a recurrence, against 18% (grade 1) and 21% (grade 2). The records are distinct attribute patterns, not the original 286 patients, so these are not clinical recurrence rates.
+
 The primary OpenML file has 286 records but only 272 distinct combinations of the recorded attributes and class. This package already contained those 272 distinct combinations. Identical patterns may represent separate people: deduplication is not justified by this observation, and this edition should not reproduce the original frequencies, prevalence or class balance.
 
 ## Data
