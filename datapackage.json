@@ -96,7 +96,7 @@
       "title": "Creative Commons Attribution 4.0 — original UCI dataset"
     }
   ],
-  "description": "Among its 272 distinct records, about half (52%) of patients with grade 3 tumours had a breast-cancer recurrence, against about one in five (18–21%) with grade 1 or 2. A classic machine-learning dataset: 272 patient records from the Institute of Oncology, Ljubljana (1988), with nine clinical attributes and whether the cancer recurred. Historical data, not for clinical use.",
+  "description": "About half (52%) of the records with grade 3 tumours show a breast-cancer recurrence, against about one in five (18–21%) with grade 1 or 2. A classic machine-learning dataset from the Institute of Oncology, Ljubljana (1988), with nine clinical attributes and whether the cancer recurred: 272 distinct records, after identical ones among the original 286 patients were removed. Historical data, not for clinical use.",
   "status": "structured",
   "upkeep": {
     "mode": "frozen",
@@ -105,7 +105,7 @@
   "views": [
     {
       "name": "recurrence-by-grade",
-      "title": "Half of patients with grade 3 tumours had a recurrence, against about one in five with grade 1 or 2",
+      "title": "Half of the records with grade 3 tumours show a recurrence, against about one in five with grade 1 or 2",
       "resources": [
         "breast-cancer"
       ],
@@ -144,7 +144,7 @@
             ]
           },
           {
-            "calculate": "datum.grade + ' (' + datum.patients + ' patients)'",
+            "calculate": "datum.grade + ' (' + datum.patients + ' records)'",
             "as": "label"
           }
         ],
@@ -168,7 +168,7 @@
               "y": {
                 "field": "rate",
                 "type": "quantitative",
-                "title": "Share of patients whose cancer recurred",
+                "title": "Share of distinct records with a recurrence",
                 "axis": {
                   "format": "%"
                 },
