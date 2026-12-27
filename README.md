@@ -1,4 +1,4 @@
-Historical categorical breast-cancer recurrence data from OpenML dataset 13, version 1, originating with Zwitter and Soklic at the Institute of Oncology, Ljubljana. This package preserves its existing **272 distinct-pattern edition**. It is not a current clinical dataset.
+Half the patients with the most aggressive tumours saw their cancer come back, against one in five of the rest. Historical categorical breast-cancer recurrence data from OpenML dataset 13, version 1, originating with Zwitter and Soklic at the Institute of Oncology, Ljubljana. This package preserves its existing **272 distinct-pattern edition**. It is not a current clinical dataset.
 
 ## What stands out
 
