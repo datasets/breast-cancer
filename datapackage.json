@@ -144,7 +144,7 @@
             ]
           },
           {
-            "calculate": "datum.grade + ' (' + datum.patients + ' patients)'",
+            "calculate": "datum.grade + '|' + datum.patients + ' patients'",
             "as": "label"
           }
         ],
@@ -162,7 +162,8 @@
                 "type": "nominal",
                 "title": "Tumour grade (1 = least aggressive, 3 = most)",
                 "axis": {
-                  "labelAngle": 0
+                  "labelAngle": 0,
+                  "labelExpr": "split(datum.label, '|')"
                 }
               },
               "y": {
