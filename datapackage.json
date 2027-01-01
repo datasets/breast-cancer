@@ -1,5 +1,5 @@
 {
-  "title": "Breast cancer recurrence (Ljubljana, 1988)",
+  "title": "Breast cancer dataset (CSV): recurrence, Ljubljana 1988",
   "name": "breast-cancer",
   "sources": [
     {
@@ -96,7 +96,7 @@
       "title": "Creative Commons Attribution 4.0 — original UCI dataset"
     }
   ],
-  "description": "Half the patients with the most aggressive tumours saw their cancer come back, against one in five of the rest. A classic machine-learning dataset: 272 patient records from the Institute of Oncology, Ljubljana (1988), with nine clinical attributes and whether the cancer recurred. Historical data, not for clinical use.",
+  "description": "The classic Ljubljana breast cancer dataset as a CSV: 272 distinct records from 1988, with nine clinical attributes and whether the cancer came back. It did in half of those with the most aggressive tumours and one in five of the rest. For teaching and machine learning, not clinical use.",
   "status": "structured",
   "upkeep": {
     "mode": "frozen",
